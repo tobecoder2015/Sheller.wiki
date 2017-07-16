@@ -18,7 +18,7 @@
 | \(..\) | 保存已匹配的字符 | 1,20s/\(you\)self/\1r/  标记元字符之间的模式，并将其保存为标签1，之后可以使用\1来引用它。最多可以定义9个标签，从左边开始编号，最左边的是第一个。此例中，对第1到第20行进行处理，you被保存为标签1，如果发现youself，则替换为your |
 | \< |词首定位符	 | sed  -n '/\<ma/p' test.log 匹配单词以ma开头的语句 |
 | \> |词尾定位符	 | sed  -n '/ma\>/p' test.log 匹配单词以ma结尾的语句 |
-
+| & | 保存查找串以便在替换串中引用	 | sed -n 's/nurse/little &/p' test.log |
 
 #### P命令
 命令p用于显示模式空间的内容。默认情况下，sed把输入行打印在屏幕上，选项-n用于取消默认的打印操作。当选项-n和命令p同时出现时,sed可打印选定的内容
@@ -39,6 +39,9 @@ sed -n '3p' datafile
 
 sed -n '1,3p' datafile
 打印第1-3行
+
+sed -n '/GET/,/POST/p'  test.log 
+多个规则匹配，但是有个问题，POST其实有多个，最后只匹配了一个？？？？？
 
 ```
 $sed  '/POST/p' test.log 
@@ -96,4 +99,7 @@ sed '/my/d' datafile
 
 sed  -i 's/replace/task/g' test.log 
 #每一行进行替换操作，将replace 替换为 task
+
+sed  -i 's/replace/task/2' test.log 
+#每一行进行替换操作，将第二个 replace 替换为 task
 
